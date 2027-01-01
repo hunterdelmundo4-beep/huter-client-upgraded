@@ -1,0 +1,16 @@
+name: Build Hunter Client
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip the client
+        run: unzip -o -q HunterClient.zip
+      - name: Publish the jar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "build-${{ github.run_number }}" noxa-client-3.5.0-skins.jar --title "Hunter Client build ${{ github.run_number }}" --notes "Put the jar in your mods folder."
